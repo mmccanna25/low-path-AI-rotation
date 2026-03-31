@@ -1,0 +1,79 @@
+{
+  "title": "Tracking of LPAI PA-reassortment in North American Birds",
+  "maintainers": [
+    {"name": "Madison McCanna", "url": ""}
+  ],
+  "build_url": "",
+  "colorings": [
+    {
+      "key": "gt",
+      "title": "Genotype",
+      "type": "categorical"
+    },
+    {
+      "key": "num_date",
+      "title": "Date",
+      "type": "continuous"
+    },
+    {
+      "key": "country",
+      "title": "Country",
+      "type": "categorical"
+    },
+    {
+      "key": "region",
+      "title": "Region",
+      "type": "categorical"
+    },
+    {
+      "key": "host",
+      "title": "Host",
+      "type": "categorical"
+    },
+    {
+      "key": "subtype",
+      "title": "subtype",
+      "type": "categorical"
+    },
+    {
+      "key": "ha_type",
+      "title": "ha_type",
+      "type": "categorical"
+ 	},
+    {
+      "key": "na_type",
+      "title": "na_type",
+      "type": "categorical"
+    },
+    {
+      "key": "furin_cleavage_motif",
+      "title": "furin cleavage motif",
+      "type": "categorical"
+    },
+    {
+      "key": "cleavage_site_sequence",
+      "title": "cleavage site sequence",
+      "type": "categorical"
+    },
+    {
+      "key": "submitting_lab",
+      "title": "Submitting lab",
+      "type": "categorical"
+    }
+  ],
+  "geo_resolutions": [
+    "region",
+    "country"
+  ],
+  "display_defaults": {
+    "map_triplicate": true,
+    "color_by": "region"
+  },
+  "filters": [
+    "host",
+    "region",
+    "country",
+    "subtype",
+    "submitting_lab"
+  ]
+}

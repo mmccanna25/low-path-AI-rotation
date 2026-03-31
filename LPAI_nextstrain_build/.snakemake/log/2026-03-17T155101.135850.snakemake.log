@@ -1,0 +1,964 @@
+Assuming unrestricted shared filesystem usage.
+None
+host: a9cc17f09bcc
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cores: 14
+Rules claiming more threads will be scaled down.
+Job stats:
+job            count
+-----------  -------
+align              8
+all                1
+ancestral          8
+export             8
+filter             8
+frequencies        8
+parse              8
+refine             8
+traits             8
+translate          8
+tree               8
+total             81
+
+Select jobs to execute...
+Execute 8 jobs...
+[Tue Mar 17 15:51:01 2026]
+Job 51: Parsing fasta into sequences and metadata
+Reason: Missing output files: results/sequences_na.fasta, results/metadata_na.tsv
+Shell command: 
+        augur parse             --sequences data/na.fasta             --output-sequences results/sequences_na.fasta             --output-metadata results/metadata_na.tsv             --fields strain virus subtype ha_type na_type accession date country state 
+        
+[Tue Mar 17 15:51:01 2026]
+Job 6: Parsing fasta into sequences and metadata
+Reason: Missing output files: results/metadata_ha.tsv, results/sequences_ha.fasta
+Shell command: 
+        augur parse             --sequences data/ha.fasta             --output-sequences results/sequences_ha.fasta             --output-metadata results/metadata_ha.tsv             --fields strain virus subtype ha_type na_type accession date country state 
+        
+[Tue Mar 17 15:51:01 2026]
+Job 60: Parsing fasta into sequences and metadata
+Reason: Missing output files: results/sequences_m1.fasta, results/metadata_m1.tsv
+Shell command: 
+        augur parse             --sequences data/m1.fasta             --output-sequences results/sequences_m1.fasta             --output-metadata results/metadata_m1.tsv             --fields strain virus subtype ha_type na_type accession date country state 
+        
+[Tue Mar 17 15:51:01 2026]
+Job 24: Parsing fasta into sequences and metadata
+Reason: Missing output files: results/sequences_pb1.fasta, results/metadata_pb1.tsv
+Shell command: 
+        augur parse             --sequences data/pb1.fasta             --output-sequences results/sequences_pb1.fasta             --output-metadata results/metadata_pb1.tsv             --fields strain virus subtype ha_type na_type accession date country state 
+        
+[Tue Mar 17 15:51:01 2026]
+Job 33: Parsing fasta into sequences and metadata
+Reason: Missing output files: results/sequences_pa.fasta, results/metadata_pa.tsv
+Shell command: 
+        augur parse             --sequences data/pa.fasta             --output-sequences results/sequences_pa.fasta             --output-metadata results/metadata_pa.tsv             --fields strain virus subtype ha_type na_type accession date country state 
+        
+[Tue Mar 17 15:51:01 2026]
+Job 42: Parsing fasta into sequences and metadata
+Reason: Missing output files: results/sequences_np.fasta, results/metadata_np.tsv
+Shell command: 
+        augur parse             --sequences data/np.fasta             --output-sequences results/sequences_np.fasta             --output-metadata results/metadata_np.tsv             --fields strain virus subtype ha_type na_type accession date country state 
+        
+[Tue Mar 17 15:51:01 2026]
+Job 69: Parsing fasta into sequences and metadata
+Reason: Missing output files: results/metadata_ns1.tsv, results/sequences_ns1.fasta
+Shell command: 
+        augur parse             --sequences data/ns1.fasta             --output-sequences results/sequences_ns1.fasta             --output-metadata results/metadata_ns1.tsv             --fields strain virus subtype ha_type na_type accession date country state 
+        
+[Tue Mar 17 15:51:01 2026]
+Job 15: Parsing fasta into sequences and metadata
+Reason: Missing output files: results/metadata_pb2.tsv, results/sequences_pb2.fasta
+Shell command: 
+        augur parse             --sequences data/pb2.fasta             --output-sequences results/sequences_pb2.fasta             --output-metadata results/metadata_pb2.tsv             --fields strain virus subtype ha_type na_type accession date country state 
+        
+[Tue Mar 17 15:51:03 2026]
+Finished jobid: 69 (Rule: parse)
+1 of 81 steps (1%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Mar 17 15:51:03 2026]
+Job 68: 
+        Filtering to
+          - 10 sequence(s) per month subtype country
+          - samples with missing date and country metadata
+        
+Reason: Missing output files: results/filtered_ns1.fasta; Input files updated by another job: results/metadata_ns1.tsv, results/sequences_ns1.fasta
+Shell command: 
+        augur filter             --sequences results/sequences_ns1.fasta             --metadata results/metadata_ns1.tsv             --output results/filtered_ns1.fasta             --group-by month subtype country             --sequences-per-group 10             --exclude-where country=? date=? state=?             --min-length 800 
+        
+[Tue Mar 17 15:51:03 2026]
+Finished jobid: 60 (Rule: parse)
+2 of 81 steps (2%) done
+[Tue Mar 17 15:51:03 2026]
+Finished jobid: 51 (Rule: parse)
+3 of 81 steps (4%) done
+Select jobs to execute...
+Execute 2 jobs...
+[Tue Mar 17 15:51:03 2026]
+Job 50: 
+        Filtering to
+          - 10 sequence(s) per month subtype country
+          - samples with missing date and country metadata
+        
+Reason: Missing output files: results/filtered_na.fasta; Input files updated by another job: results/sequences_na.fasta, results/metadata_na.tsv
+Shell command: 
+        augur filter             --sequences results/sequences_na.fasta             --metadata results/metadata_na.tsv             --output results/filtered_na.fasta             --group-by month subtype country             --sequences-per-group 10             --exclude-where country=? date=? state=?             --min-length 1200 
+        
+[Tue Mar 17 15:51:03 2026]
+Job 59: 
+        Filtering to
+          - 10 sequence(s) per month subtype country
+          - samples with missing date and country metadata
+        
+Reason: Missing output files: results/filtered_m1.fasta; Input files updated by another job: results/sequences_m1.fasta, results/metadata_m1.tsv
+Shell command: 
+        augur filter             --sequences results/sequences_m1.fasta             --metadata results/metadata_m1.tsv             --output results/filtered_m1.fasta             --group-by month subtype country             --sequences-per-group 10             --exclude-where country=? date=? state=?             --min-length 900 
+        
+[Tue Mar 17 15:51:04 2026]
+Finished jobid: 6 (Rule: parse)
+4 of 81 steps (5%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Mar 17 15:51:04 2026]
+Job 5: 
+        Filtering to
+          - 10 sequence(s) per month subtype country
+          - samples with missing date and country metadata
+        
+Reason: Missing output files: results/filtered_ha.fasta; Input files updated by another job: results/metadata_ha.tsv, results/sequences_ha.fasta
+Shell command: 
+        augur filter             --sequences results/sequences_ha.fasta             --metadata results/metadata_ha.tsv             --output results/filtered_ha.fasta             --group-by month subtype country             --sequences-per-group 10             --exclude-where country=? date=? state=?             --min-length 1500 
+        
+[Tue Mar 17 15:51:04 2026]
+Finished jobid: 33 (Rule: parse)
+5 of 81 steps (6%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Mar 17 15:51:04 2026]
+Job 32: 
+        Filtering to
+          - 10 sequence(s) per month subtype country
+          - samples with missing date and country metadata
+        
+Reason: Missing output files: results/filtered_pa.fasta; Input files updated by another job: results/sequences_pa.fasta, results/metadata_pa.tsv
+Shell command: 
+        augur filter             --sequences results/sequences_pa.fasta             --metadata results/metadata_pa.tsv             --output results/filtered_pa.fasta             --group-by month subtype country             --sequences-per-group 10             --exclude-where country=? date=? state=?             --min-length 1800 
+        
+[Tue Mar 17 15:51:04 2026]
+Finished jobid: 24 (Rule: parse)
+6 of 81 steps (7%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Mar 17 15:51:04 2026]
+Job 23: 
+        Filtering to
+          - 10 sequence(s) per month subtype country
+          - samples with missing date and country metadata
+        
+Reason: Missing output files: results/filtered_pb1.fasta; Input files updated by another job: results/sequences_pb1.fasta, results/metadata_pb1.tsv
+Shell command: 
+        augur filter             --sequences results/sequences_pb1.fasta             --metadata results/metadata_pb1.tsv             --output results/filtered_pb1.fasta             --group-by month subtype country             --sequences-per-group 10             --exclude-where country=? date=? state=?             --min-length 1900 
+        
+[Tue Mar 17 15:51:04 2026]
+Finished jobid: 42 (Rule: parse)
+7 of 81 steps (9%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Mar 17 15:51:04 2026]
+Job 41: 
+        Filtering to
+          - 10 sequence(s) per month subtype country
+          - samples with missing date and country metadata
+        
+Reason: Missing output files: results/filtered_np.fasta; Input files updated by another job: results/sequences_np.fasta, results/metadata_np.tsv
+Shell command: 
+        augur filter             --sequences results/sequences_np.fasta             --metadata results/metadata_np.tsv             --output results/filtered_np.fasta             --group-by month subtype country             --sequences-per-group 10             --exclude-where country=? date=? state=?             --min-length 1300 
+        
+[Tue Mar 17 15:51:04 2026]
+Finished jobid: 15 (Rule: parse)
+8 of 81 steps (10%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Mar 17 15:51:04 2026]
+Job 14: 
+        Filtering to
+          - 10 sequence(s) per month subtype country
+          - samples with missing date and country metadata
+        
+Reason: Missing output files: results/filtered_pb2.fasta; Input files updated by another job: results/metadata_pb2.tsv, results/sequences_pb2.fasta
+Shell command: 
+        augur filter             --sequences results/sequences_pb2.fasta             --metadata results/metadata_pb2.tsv             --output results/filtered_pb2.fasta             --group-by month subtype country             --sequences-per-group 10             --exclude-where country=? date=? state=?             --min-length 1900 
+        
+[Tue Mar 17 15:51:07 2026]
+Finished jobid: 59 (Rule: filter)
+9 of 81 steps (11%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Mar 17 15:51:07 2026]
+Job 58: 
+        Aligning sequences to config/m1.gb
+          - filling gaps with N
+        
+Reason: Missing output files: results/aligned_m1.fasta; Input files updated by another job: results/filtered_m1.fasta
+Shell command: 
+        augur align             --sequences results/filtered_m1.fasta             --reference-sequence config/m1.gb             --output results/aligned_m1.fasta             --remove-reference             --nthreads 1
+        
+[Tue Mar 17 15:51:08 2026]
+Finished jobid: 68 (Rule: filter)
+10 of 81 steps (12%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Mar 17 15:51:08 2026]
+Job 67: 
+        Aligning sequences to config/ns1.gb
+          - filling gaps with N
+        
+Reason: Missing output files: results/aligned_ns1.fasta; Input files updated by another job: results/filtered_ns1.fasta
+Shell command: 
+        augur align             --sequences results/filtered_ns1.fasta             --reference-sequence config/ns1.gb             --output results/aligned_ns1.fasta             --remove-reference             --nthreads 1
+        
+[Tue Mar 17 15:51:08 2026]
+Finished jobid: 50 (Rule: filter)
+11 of 81 steps (14%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Mar 17 15:51:08 2026]
+Job 49: 
+        Aligning sequences to config/na.gb
+          - filling gaps with N
+        
+Reason: Missing output files: results/aligned_na.fasta; Input files updated by another job: results/filtered_na.fasta
+Shell command: 
+        augur align             --sequences results/filtered_na.fasta             --reference-sequence config/na.gb             --output results/aligned_na.fasta             --remove-reference             --nthreads 1
+        
+[Tue Mar 17 15:51:08 2026]
+Finished jobid: 5 (Rule: filter)
+12 of 81 steps (15%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Mar 17 15:51:08 2026]
+Job 4: 
+        Aligning sequences to config/ha.gb
+          - filling gaps with N
+        
+Reason: Missing output files: results/aligned_ha.fasta; Input files updated by another job: results/filtered_ha.fasta
+Shell command: 
+        augur align             --sequences results/filtered_ha.fasta             --reference-sequence config/ha.gb             --output results/aligned_ha.fasta             --remove-reference             --nthreads 1
+        
+[Tue Mar 17 15:51:08 2026]
+Finished jobid: 32 (Rule: filter)
+13 of 81 steps (16%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Mar 17 15:51:08 2026]
+Job 31: 
+        Aligning sequences to config/pa.gb
+          - filling gaps with N
+        
+Reason: Missing output files: results/aligned_pa.fasta; Input files updated by another job: results/filtered_pa.fasta
+Shell command: 
+        augur align             --sequences results/filtered_pa.fasta             --reference-sequence config/pa.gb             --output results/aligned_pa.fasta             --remove-reference             --nthreads 1
+        
+[Tue Mar 17 15:51:08 2026]
+Finished jobid: 23 (Rule: filter)
+14 of 81 steps (17%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Mar 17 15:51:08 2026]
+Job 22: 
+        Aligning sequences to config/pb1.gb
+          - filling gaps with N
+        
+Reason: Missing output files: results/aligned_pb1.fasta; Input files updated by another job: results/filtered_pb1.fasta
+Shell command: 
+        augur align             --sequences results/filtered_pb1.fasta             --reference-sequence config/pb1.gb             --output results/aligned_pb1.fasta             --remove-reference             --nthreads 1
+        
+[Tue Mar 17 15:51:08 2026]
+Finished jobid: 41 (Rule: filter)
+15 of 81 steps (19%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Mar 17 15:51:08 2026]
+Job 40: 
+        Aligning sequences to config/np.gb
+          - filling gaps with N
+        
+Reason: Missing output files: results/aligned_np.fasta; Input files updated by another job: results/filtered_np.fasta
+Shell command: 
+        augur align             --sequences results/filtered_np.fasta             --reference-sequence config/np.gb             --output results/aligned_np.fasta             --remove-reference             --nthreads 1
+        
+[Tue Mar 17 15:51:09 2026]
+Finished jobid: 14 (Rule: filter)
+16 of 81 steps (20%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Mar 17 15:51:09 2026]
+Job 13: 
+        Aligning sequences to config/pb2.gb
+          - filling gaps with N
+        
+Reason: Missing output files: results/aligned_pb2.fasta; Input files updated by another job: results/filtered_pb2.fasta
+Shell command: 
+        augur align             --sequences results/filtered_pb2.fasta             --reference-sequence config/pb2.gb             --output results/aligned_pb2.fasta             --remove-reference             --nthreads 1
+        
+[Tue Mar 17 15:57:43 2026]
+Finished jobid: 67 (Rule: align)
+17 of 81 steps (21%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Mar 17 15:57:43 2026]
+Job 66: Building tree
+Reason: Missing output files: results/tree-raw_ns1.nwk; Input files updated by another job: results/aligned_ns1.fasta
+Shell command: 
+        augur tree             --alignment results/aligned_ns1.fasta             --output results/tree-raw_ns1.nwk             --method iqtree             --nthreads 1
+        
+[Tue Mar 17 15:58:43 2026]
+Finished jobid: 58 (Rule: align)
+18 of 81 steps (22%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Mar 17 15:58:43 2026]
+Job 57: Building tree
+Reason: Missing output files: results/tree-raw_m1.nwk; Input files updated by another job: results/aligned_m1.fasta
+Shell command: 
+        augur tree             --alignment results/aligned_m1.fasta             --output results/tree-raw_m1.nwk             --method iqtree             --nthreads 1
+        
+[Tue Mar 17 16:01:16 2026]
+Finished jobid: 66 (Rule: tree)
+19 of 81 steps (23%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Mar 17 16:01:16 2026]
+Job 65: 
+        Refining tree
+          - estimate timetree
+          - use const coalescent timescale
+          - estimate marginal node dates
+        
+Reason: Missing output files: results/tree_ns1.nwk, results/branch-lengths_ns1.json; Input files updated by another job: results/aligned_ns1.fasta, results/metadata_ns1.tsv, results/tree-raw_ns1.nwk
+Shell command: 
+        augur refine             --tree results/tree-raw_ns1.nwk             --alignment results/aligned_ns1.fasta             --metadata results/metadata_ns1.tsv             --output-tree results/tree_ns1.nwk             --output-node-data results/branch-lengths_ns1.json             --timetree             --coalescent const             --date-confidence             --date-inference marginal             --clock-filter-iqd 4
+        
+[Tue Mar 17 16:01:56 2026]
+Finished jobid: 57 (Rule: tree)
+20 of 81 steps (25%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Mar 17 16:01:56 2026]
+Job 56: 
+        Refining tree
+          - estimate timetree
+          - use const coalescent timescale
+          - estimate marginal node dates
+        
+Reason: Missing output files: results/branch-lengths_m1.json, results/tree_m1.nwk; Input files updated by another job: results/tree-raw_m1.nwk, results/metadata_m1.tsv, results/aligned_m1.fasta
+Shell command: 
+        augur refine             --tree results/tree-raw_m1.nwk             --alignment results/aligned_m1.fasta             --metadata results/metadata_m1.tsv             --output-tree results/tree_m1.nwk             --output-node-data results/branch-lengths_m1.json             --timetree             --coalescent const             --date-confidence             --date-inference marginal             --clock-filter-iqd 4
+        
+[Tue Mar 17 16:03:09 2026]
+Finished jobid: 40 (Rule: align)
+21 of 81 steps (26%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Mar 17 16:03:09 2026]
+Job 39: Building tree
+Reason: Missing output files: results/tree-raw_np.nwk; Input files updated by another job: results/aligned_np.fasta
+Shell command: 
+        augur tree             --alignment results/aligned_np.fasta             --output results/tree-raw_np.nwk             --method iqtree             --nthreads 1
+        
+[Tue Mar 17 16:03:20 2026]
+Finished jobid: 49 (Rule: align)
+22 of 81 steps (27%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Mar 17 16:03:20 2026]
+Job 48: Building tree
+Reason: Missing output files: results/tree-raw_na.nwk; Input files updated by another job: results/aligned_na.fasta
+Shell command: 
+        augur tree             --alignment results/aligned_na.fasta             --output results/tree-raw_na.nwk             --method iqtree             --nthreads 1
+        
+[Tue Mar 17 16:04:34 2026]
+Finished jobid: 4 (Rule: align)
+23 of 81 steps (28%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Mar 17 16:04:34 2026]
+Job 3: Building tree
+Reason: Missing output files: results/tree-raw_ha.nwk; Input files updated by another job: results/aligned_ha.fasta
+Shell command: 
+        augur tree             --alignment results/aligned_ha.fasta             --output results/tree-raw_ha.nwk             --method iqtree             --nthreads 1
+        
+[Tue Mar 17 16:05:43 2026]
+Finished jobid: 39 (Rule: tree)
+24 of 81 steps (30%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Mar 17 16:05:43 2026]
+Job 38: 
+        Refining tree
+          - estimate timetree
+          - use const coalescent timescale
+          - estimate marginal node dates
+        
+Reason: Missing output files: results/branch-lengths_np.json, results/tree_np.nwk; Input files updated by another job: results/tree-raw_np.nwk, results/metadata_np.tsv, results/aligned_np.fasta
+Shell command: 
+        augur refine             --tree results/tree-raw_np.nwk             --alignment results/aligned_np.fasta             --metadata results/metadata_np.tsv             --output-tree results/tree_np.nwk             --output-node-data results/branch-lengths_np.json             --timetree             --coalescent const             --date-confidence             --date-inference marginal             --clock-filter-iqd 4
+        
+[Tue Mar 17 16:06:35 2026]
+Finished jobid: 31 (Rule: align)
+25 of 81 steps (31%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Mar 17 16:06:35 2026]
+Job 30: Building tree
+Reason: Missing output files: results/tree-raw_pa.nwk; Input files updated by another job: results/aligned_pa.fasta
+Shell command: 
+        augur tree             --alignment results/aligned_pa.fasta             --output results/tree-raw_pa.nwk             --method iqtree             --nthreads 1
+        
+[Tue Mar 17 16:06:52 2026]
+Finished jobid: 48 (Rule: tree)
+26 of 81 steps (32%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Mar 17 16:06:52 2026]
+Job 47: 
+        Refining tree
+          - estimate timetree
+          - use const coalescent timescale
+          - estimate marginal node dates
+        
+Reason: Missing output files: results/tree_na.nwk, results/branch-lengths_na.json; Input files updated by another job: results/tree-raw_na.nwk, results/aligned_na.fasta, results/metadata_na.tsv
+Shell command: 
+        augur refine             --tree results/tree-raw_na.nwk             --alignment results/aligned_na.fasta             --metadata results/metadata_na.tsv             --output-tree results/tree_na.nwk             --output-node-data results/branch-lengths_na.json             --timetree             --coalescent const             --date-confidence             --date-inference marginal             --clock-filter-iqd 4
+        
+[Tue Mar 17 16:07:10 2026]
+Finished jobid: 22 (Rule: align)
+27 of 81 steps (33%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Mar 17 16:07:10 2026]
+Job 21: Building tree
+Reason: Missing output files: results/tree-raw_pb1.nwk; Input files updated by another job: results/aligned_pb1.fasta
+Shell command: 
+        augur tree             --alignment results/aligned_pb1.fasta             --output results/tree-raw_pb1.nwk             --method iqtree             --nthreads 1
+        
+[Tue Mar 17 16:08:28 2026]
+Finished jobid: 3 (Rule: tree)
+28 of 81 steps (35%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Mar 17 16:08:28 2026]
+Job 2: 
+        Refining tree
+          - estimate timetree
+          - use const coalescent timescale
+          - estimate marginal node dates
+        
+Reason: Missing output files: results/branch-lengths_ha.json, results/tree_ha.nwk; Input files updated by another job: results/tree-raw_ha.nwk, results/metadata_ha.tsv, results/aligned_ha.fasta
+Shell command: 
+        augur refine             --tree results/tree-raw_ha.nwk             --alignment results/aligned_ha.fasta             --metadata results/metadata_ha.tsv             --output-tree results/tree_ha.nwk             --output-node-data results/branch-lengths_ha.json             --timetree             --coalescent const             --date-confidence             --date-inference marginal             --clock-filter-iqd 4
+        
+[Tue Mar 17 16:08:29 2026]
+Finished jobid: 13 (Rule: align)
+29 of 81 steps (36%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Mar 17 16:08:29 2026]
+Job 12: Building tree
+Reason: Missing output files: results/tree-raw_pb2.nwk; Input files updated by another job: results/aligned_pb2.fasta
+Shell command: 
+        augur tree             --alignment results/aligned_pb2.fasta             --output results/tree-raw_pb2.nwk             --method iqtree             --nthreads 1
+        
+[Tue Mar 17 16:09:40 2026]
+Finished jobid: 65 (Rule: refine)
+30 of 81 steps (37%) done
+Select jobs to execute...
+Execute 3 jobs...
+[Tue Mar 17 16:09:40 2026]
+Job 80: Calculating trait frequencies
+Reason: Missing output files: auspice/avian-flu_ns1_tip-frequencies.json; Input files updated by another job: results/tree_ns1.nwk, results/metadata_ns1.tsv
+Shell command: 
+        augur frequencies             --metadata results/metadata_ns1.tsv             --tree results/tree_ns1.nwk             --method kde             --pivot-interval 1             --pivot-interval-units weeks             --output auspice/avian-flu_ns1_tip-frequencies.json
+        
+[Tue Mar 17 16:09:40 2026]
+Job 70: Inferring ancestral traits for month subtype country ha_type na_type
+Reason: Missing output files: results/traits_ns1.json; Input files updated by another job: results/tree_ns1.nwk, results/metadata_ns1.tsv
+Shell command: 
+        augur traits             --tree results/tree_ns1.nwk             --metadata results/metadata_ns1.tsv             --output results/traits_ns1.json             --columns month subtype country ha_type na_type             --confidence
+        
+[Tue Mar 17 16:09:40 2026]
+Job 71: Reconstructing ancestral sequences and mutations
+Reason: Missing output files: results/nt-muts_ns1.json; Input files updated by another job: results/tree_ns1.nwk, results/aligned_ns1.fasta
+Shell command: 
+        augur ancestral             --tree results/tree_ns1.nwk             --alignment results/aligned_ns1.fasta             --output-node-data results/nt-muts_ns1.json             --inference joint             --keep-ambiguous
+        
+[Tue Mar 17 16:09:50 2026]
+Finished jobid: 71 (Rule: ancestral)
+31 of 81 steps (38%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Mar 17 16:09:50 2026]
+Job 72: Translating amino acid sequences
+Reason: Missing output files: results/aa-muts_ns1.json; Input files updated by another job: results/tree_ns1.nwk, results/nt-muts_ns1.json
+Shell command: 
+        augur translate             --tree results/tree_ns1.nwk             --ancestral-sequences results/nt-muts_ns1.json             --reference-sequence config/ns1.gb             --output results/aa-muts_ns1.json
+        
+[Tue Mar 17 16:09:52 2026]
+Finished jobid: 72 (Rule: translate)
+32 of 81 steps (40%) done
+[Tue Mar 17 16:10:21 2026]
+Finished jobid: 30 (Rule: tree)
+33 of 81 steps (41%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Mar 17 16:10:21 2026]
+Job 29: 
+        Refining tree
+          - estimate timetree
+          - use const coalescent timescale
+          - estimate marginal node dates
+        
+Reason: Missing output files: results/tree_pa.nwk, results/branch-lengths_pa.json; Input files updated by another job: results/tree-raw_pa.nwk, results/aligned_pa.fasta, results/metadata_pa.tsv
+Shell command: 
+        augur refine             --tree results/tree-raw_pa.nwk             --alignment results/aligned_pa.fasta             --metadata results/metadata_pa.tsv             --output-tree results/tree_pa.nwk             --output-node-data results/branch-lengths_pa.json             --timetree             --coalescent const             --date-confidence             --date-inference marginal             --clock-filter-iqd 4
+        
+[Tue Mar 17 16:10:23 2026]
+Finished jobid: 80 (Rule: frequencies)
+34 of 81 steps (42%) done
+[Tue Mar 17 16:10:54 2026]
+Finished jobid: 21 (Rule: tree)
+35 of 81 steps (43%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Mar 17 16:10:54 2026]
+Job 20: 
+        Refining tree
+          - estimate timetree
+          - use const coalescent timescale
+          - estimate marginal node dates
+        
+Reason: Missing output files: results/tree_pb1.nwk, results/branch-lengths_pb1.json; Input files updated by another job: results/metadata_pb1.tsv, results/aligned_pb1.fasta, results/tree-raw_pb1.nwk
+Shell command: 
+        augur refine             --tree results/tree-raw_pb1.nwk             --alignment results/aligned_pb1.fasta             --metadata results/metadata_pb1.tsv             --output-tree results/tree_pb1.nwk             --output-node-data results/branch-lengths_pb1.json             --timetree             --coalescent const             --date-confidence             --date-inference marginal             --clock-filter-iqd 4
+        
+[Tue Mar 17 16:11:30 2026]
+Finished jobid: 56 (Rule: refine)
+36 of 81 steps (44%) done
+Select jobs to execute...
+Execute 3 jobs...
+[Tue Mar 17 16:11:30 2026]
+Job 79: Calculating trait frequencies
+Reason: Missing output files: auspice/avian-flu_m1_tip-frequencies.json; Input files updated by another job: results/tree_m1.nwk, results/metadata_m1.tsv
+Shell command: 
+        augur frequencies             --metadata results/metadata_m1.tsv             --tree results/tree_m1.nwk             --method kde             --pivot-interval 1             --pivot-interval-units weeks             --output auspice/avian-flu_m1_tip-frequencies.json
+        
+[Tue Mar 17 16:11:30 2026]
+Job 61: Inferring ancestral traits for month subtype country ha_type na_type
+Reason: Missing output files: results/traits_m1.json; Input files updated by another job: results/tree_m1.nwk, results/metadata_m1.tsv
+Shell command: 
+        augur traits             --tree results/tree_m1.nwk             --metadata results/metadata_m1.tsv             --output results/traits_m1.json             --columns month subtype country ha_type na_type             --confidence
+        
+[Tue Mar 17 16:11:30 2026]
+Job 62: Reconstructing ancestral sequences and mutations
+Reason: Missing output files: results/nt-muts_m1.json; Input files updated by another job: results/tree_m1.nwk, results/aligned_m1.fasta
+Shell command: 
+        augur ancestral             --tree results/tree_m1.nwk             --alignment results/aligned_m1.fasta             --output-node-data results/nt-muts_m1.json             --inference joint             --keep-ambiguous
+        
+[Tue Mar 17 16:11:39 2026]
+Finished jobid: 62 (Rule: ancestral)
+37 of 81 steps (46%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Mar 17 16:11:39 2026]
+Job 63: Translating amino acid sequences
+Reason: Missing output files: results/aa-muts_m1.json; Input files updated by another job: results/nt-muts_m1.json, results/tree_m1.nwk
+Shell command: 
+        augur translate             --tree results/tree_m1.nwk             --ancestral-sequences results/nt-muts_m1.json             --reference-sequence config/m1.gb             --output results/aa-muts_m1.json
+        
+[Tue Mar 17 16:11:40 2026]
+Finished jobid: 63 (Rule: translate)
+38 of 81 steps (47%) done
+[Tue Mar 17 16:12:11 2026]
+Finished jobid: 79 (Rule: frequencies)
+39 of 81 steps (48%) done
+[Tue Mar 17 16:12:28 2026]
+Finished jobid: 12 (Rule: tree)
+40 of 81 steps (49%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Mar 17 16:12:28 2026]
+Job 11: 
+        Refining tree
+          - estimate timetree
+          - use const coalescent timescale
+          - estimate marginal node dates
+        
+Reason: Missing output files: results/tree_pb2.nwk, results/branch-lengths_pb2.json; Input files updated by another job: results/metadata_pb2.tsv, results/tree-raw_pb2.nwk, results/aligned_pb2.fasta
+Shell command: 
+        augur refine             --tree results/tree-raw_pb2.nwk             --alignment results/aligned_pb2.fasta             --metadata results/metadata_pb2.tsv             --output-tree results/tree_pb2.nwk             --output-node-data results/branch-lengths_pb2.json             --timetree             --coalescent const             --date-confidence             --date-inference marginal             --clock-filter-iqd 4
+        
+[Tue Mar 17 16:13:33 2026]
+Finished jobid: 70 (Rule: traits)
+41 of 81 steps (51%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Mar 17 16:13:33 2026]
+Job 64: Exporting data files for auspice
+Reason: Missing output files: auspice/avian-flu_ns1.json; Input files updated by another job: results/tree_ns1.nwk, results/metadata_ns1.tsv, results/nt-muts_ns1.json, results/branch-lengths_ns1.json, results/aa-muts_ns1.json, results/traits_ns1.json
+Shell command: 
+        augur export v2             --tree results/tree_ns1.nwk             --metadata results/metadata_ns1.tsv             --panels tree map entropy frequencies             --node-data results/branch-lengths_ns1.json results/traits_ns1.json results/nt-muts_ns1.json results/aa-muts_ns1.json            --auspice-config config/auspice_config_ns1.json             --include-root-sequence             --output auspice/avian-flu_ns1.json
+        
+[Tue Mar 17 16:13:42 2026]
+Finished jobid: 64 (Rule: export)
+42 of 81 steps (52%) done
+[Tue Mar 17 16:35:26 2026]
+Finished jobid: 38 (Rule: refine)
+43 of 81 steps (53%) done
+Select jobs to execute...
+Execute 3 jobs...
+[Tue Mar 17 16:35:26 2026]
+Job 43: Inferring ancestral traits for month subtype country ha_type na_type
+Reason: Missing output files: results/traits_np.json; Input files updated by another job: results/metadata_np.tsv, results/tree_np.nwk
+Shell command: 
+        augur traits             --tree results/tree_np.nwk             --metadata results/metadata_np.tsv             --output results/traits_np.json             --columns month subtype country ha_type na_type             --confidence
+        
+[Tue Mar 17 16:35:26 2026]
+Job 44: Reconstructing ancestral sequences and mutations
+Reason: Missing output files: results/nt-muts_np.json; Input files updated by another job: results/aligned_np.fasta, results/tree_np.nwk
+Shell command: 
+        augur ancestral             --tree results/tree_np.nwk             --alignment results/aligned_np.fasta             --output-node-data results/nt-muts_np.json             --inference joint             --keep-ambiguous
+        
+[Tue Mar 17 16:35:26 2026]
+Job 77: Calculating trait frequencies
+Reason: Missing output files: auspice/avian-flu_np_tip-frequencies.json; Input files updated by another job: results/metadata_np.tsv, results/tree_np.nwk
+Shell command: 
+        augur frequencies             --metadata results/metadata_np.tsv             --tree results/tree_np.nwk             --method kde             --pivot-interval 1             --pivot-interval-units weeks             --output auspice/avian-flu_np_tip-frequencies.json
+        
+[Tue Mar 17 16:35:52 2026]
+Finished jobid: 44 (Rule: ancestral)
+44 of 81 steps (54%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Mar 17 16:35:52 2026]
+Job 45: Translating amino acid sequences
+Reason: Missing output files: results/aa-muts_np.json; Input files updated by another job: results/nt-muts_np.json, results/tree_np.nwk
+Shell command: 
+        augur translate             --tree results/tree_np.nwk             --ancestral-sequences results/nt-muts_np.json             --reference-sequence config/np.gb             --output results/aa-muts_np.json
+        
+[Tue Mar 17 16:35:56 2026]
+Finished jobid: 45 (Rule: translate)
+45 of 81 steps (56%) done
+[Tue Mar 17 16:46:28 2026]
+Finished jobid: 77 (Rule: frequencies)
+46 of 81 steps (57%) done
+[Tue Mar 17 16:46:51 2026]
+Finished jobid: 61 (Rule: traits)
+47 of 81 steps (58%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Mar 17 16:46:51 2026]
+Job 55: Exporting data files for auspice
+Reason: Missing output files: auspice/avian-flu_m1.json; Input files updated by another job: results/traits_m1.json, results/aa-muts_m1.json, results/tree_m1.nwk, results/branch-lengths_m1.json, results/nt-muts_m1.json, results/metadata_m1.tsv
+Shell command: 
+        augur export v2             --tree results/tree_m1.nwk             --metadata results/metadata_m1.tsv             --panels tree map entropy frequencies             --node-data results/branch-lengths_m1.json results/traits_m1.json results/nt-muts_m1.json results/aa-muts_m1.json            --auspice-config config/auspice_config_m1.json             --include-root-sequence             --output auspice/avian-flu_m1.json
+        
+[Tue Mar 17 16:46:59 2026]
+Finished jobid: 55 (Rule: export)
+48 of 81 steps (59%) done
+[Tue Mar 17 16:47:31 2026]
+Finished jobid: 47 (Rule: refine)
+49 of 81 steps (60%) done
+Select jobs to execute...
+Execute 3 jobs...
+[Tue Mar 17 16:47:31 2026]
+Job 52: Inferring ancestral traits for month subtype country ha_type na_type
+Reason: Missing output files: results/traits_na.json; Input files updated by another job: results/tree_na.nwk, results/metadata_na.tsv
+Shell command: 
+        augur traits             --tree results/tree_na.nwk             --metadata results/metadata_na.tsv             --output results/traits_na.json             --columns month subtype country ha_type na_type             --confidence
+        
+[Tue Mar 17 16:47:31 2026]
+Job 53: Reconstructing ancestral sequences and mutations
+Reason: Missing output files: results/nt-muts_na.json; Input files updated by another job: results/aligned_na.fasta, results/tree_na.nwk
+Shell command: 
+        augur ancestral             --tree results/tree_na.nwk             --alignment results/aligned_na.fasta             --output-node-data results/nt-muts_na.json             --inference joint             --keep-ambiguous
+        
+[Tue Mar 17 16:47:31 2026]
+Job 78: Calculating trait frequencies
+Reason: Missing output files: auspice/avian-flu_na_tip-frequencies.json; Input files updated by another job: results/tree_na.nwk, results/metadata_na.tsv
+Shell command: 
+        augur frequencies             --metadata results/metadata_na.tsv             --tree results/tree_na.nwk             --method kde             --pivot-interval 1             --pivot-interval-units weeks             --output auspice/avian-flu_na_tip-frequencies.json
+        
+[Tue Mar 17 16:47:46 2026]
+Finished jobid: 53 (Rule: ancestral)
+50 of 81 steps (62%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Mar 17 16:47:46 2026]
+Job 54: Translating amino acid sequences
+Reason: Missing output files: results/aa-muts_na.json; Input files updated by another job: results/nt-muts_na.json, results/tree_na.nwk
+Shell command: 
+        augur translate             --tree results/tree_na.nwk             --ancestral-sequences results/nt-muts_na.json             --reference-sequence config/na.gb             --output results/aa-muts_na.json
+        
+[Tue Mar 17 16:47:49 2026]
+Finished jobid: 54 (Rule: translate)
+51 of 81 steps (63%) done
+[Tue Mar 17 16:48:15 2026]
+Finished jobid: 78 (Rule: frequencies)
+52 of 81 steps (64%) done
+[Tue Mar 17 16:49:17 2026]
+Finished jobid: 2 (Rule: refine)
+53 of 81 steps (65%) done
+Select jobs to execute...
+Execute 3 jobs...
+[Tue Mar 17 16:49:17 2026]
+Job 73: Calculating trait frequencies
+Reason: Missing output files: auspice/avian-flu_ha_tip-frequencies.json; Input files updated by another job: results/metadata_ha.tsv, results/tree_ha.nwk
+Shell command: 
+        augur frequencies             --metadata results/metadata_ha.tsv             --tree results/tree_ha.nwk             --method kde             --pivot-interval 1             --pivot-interval-units weeks             --output auspice/avian-flu_ha_tip-frequencies.json
+        
+[Tue Mar 17 16:49:17 2026]
+Job 7: Inferring ancestral traits for month subtype country ha_type na_type
+Reason: Missing output files: results/traits_ha.json; Input files updated by another job: results/metadata_ha.tsv, results/tree_ha.nwk
+Shell command: 
+        augur traits             --tree results/tree_ha.nwk             --metadata results/metadata_ha.tsv             --output results/traits_ha.json             --columns month subtype country ha_type na_type             --confidence
+        
+[Tue Mar 17 16:49:17 2026]
+Job 8: Reconstructing ancestral sequences and mutations
+Reason: Missing output files: results/nt-muts_ha.json; Input files updated by another job: results/aligned_ha.fasta, results/tree_ha.nwk
+Shell command: 
+        augur ancestral             --tree results/tree_ha.nwk             --alignment results/aligned_ha.fasta             --output-node-data results/nt-muts_ha.json             --inference joint             --keep-ambiguous
+        
+[Tue Mar 17 16:49:35 2026]
+Finished jobid: 8 (Rule: ancestral)
+54 of 81 steps (67%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Mar 17 16:49:35 2026]
+Job 9: Translating amino acid sequences
+Reason: Missing output files: results/aa-muts_ha.json; Input files updated by another job: results/nt-muts_ha.json, results/tree_ha.nwk
+Shell command: 
+        augur translate             --tree results/tree_ha.nwk             --ancestral-sequences results/nt-muts_ha.json             --reference-sequence config/ha.gb             --output results/aa-muts_ha.json
+        
+[Tue Mar 17 16:49:38 2026]
+Finished jobid: 9 (Rule: translate)
+55 of 81 steps (68%) done
+[Tue Mar 17 16:49:43 2026]
+Finished jobid: 43 (Rule: traits)
+56 of 81 steps (69%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Mar 17 16:49:43 2026]
+Job 37: Exporting data files for auspice
+Reason: Missing output files: auspice/avian-flu_np.json; Input files updated by another job: results/aa-muts_np.json, results/metadata_np.tsv, results/nt-muts_np.json, results/branch-lengths_np.json, results/traits_np.json, results/tree_np.nwk
+Shell command: 
+        augur export v2             --tree results/tree_np.nwk             --metadata results/metadata_np.tsv             --panels tree map entropy frequencies             --node-data results/branch-lengths_np.json results/traits_np.json results/nt-muts_np.json results/aa-muts_np.json            --auspice-config config/auspice_config_np.json             --include-root-sequence             --output auspice/avian-flu_np.json
+        
+[Tue Mar 17 16:49:54 2026]
+Finished jobid: 37 (Rule: export)
+57 of 81 steps (70%) done
+[Tue Mar 17 16:50:02 2026]
+Finished jobid: 73 (Rule: frequencies)
+58 of 81 steps (72%) done
+[Tue Mar 17 16:51:17 2026]
+Finished jobid: 29 (Rule: refine)
+59 of 81 steps (73%) done
+Select jobs to execute...
+Execute 3 jobs...
+[Tue Mar 17 16:51:17 2026]
+Job 35: Reconstructing ancestral sequences and mutations
+Reason: Missing output files: results/nt-muts_pa.json; Input files updated by another job: results/aligned_pa.fasta, results/tree_pa.nwk
+Shell command: 
+        augur ancestral             --tree results/tree_pa.nwk             --alignment results/aligned_pa.fasta             --output-node-data results/nt-muts_pa.json             --inference joint             --keep-ambiguous
+        
+[Tue Mar 17 16:51:17 2026]
+Job 76: Calculating trait frequencies
+Reason: Missing output files: auspice/avian-flu_pa_tip-frequencies.json; Input files updated by another job: results/metadata_pa.tsv, results/tree_pa.nwk
+Shell command: 
+        augur frequencies             --metadata results/metadata_pa.tsv             --tree results/tree_pa.nwk             --method kde             --pivot-interval 1             --pivot-interval-units weeks             --output auspice/avian-flu_pa_tip-frequencies.json
+        
+[Tue Mar 17 16:51:17 2026]
+Job 34: Inferring ancestral traits for month subtype country ha_type na_type
+Reason: Missing output files: results/traits_pa.json; Input files updated by another job: results/metadata_pa.tsv, results/tree_pa.nwk
+Shell command: 
+        augur traits             --tree results/tree_pa.nwk             --metadata results/metadata_pa.tsv             --output results/traits_pa.json             --columns month subtype country ha_type na_type             --confidence
+        
+[Tue Mar 17 16:51:36 2026]
+Finished jobid: 52 (Rule: traits)
+60 of 81 steps (74%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Mar 17 16:51:36 2026]
+Job 46: Exporting data files for auspice
+Reason: Missing output files: auspice/avian-flu_na.json; Input files updated by another job: results/traits_na.json, results/tree_na.nwk, results/nt-muts_na.json, results/aa-muts_na.json, results/branch-lengths_na.json, results/metadata_na.tsv
+Shell command: 
+        augur export v2             --tree results/tree_na.nwk             --metadata results/metadata_na.tsv             --panels tree map entropy frequencies             --node-data results/branch-lengths_na.json results/traits_na.json results/nt-muts_na.json results/aa-muts_na.json            --auspice-config config/auspice_config_na.json             --include-root-sequence             --output auspice/avian-flu_na.json
+        
+[Tue Mar 17 16:51:36 2026]
+Finished jobid: 35 (Rule: ancestral)
+61 of 81 steps (75%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Mar 17 16:51:36 2026]
+Job 36: Translating amino acid sequences
+Reason: Missing output files: results/aa-muts_pa.json; Input files updated by another job: results/nt-muts_pa.json, results/tree_pa.nwk
+Shell command: 
+        augur translate             --tree results/tree_pa.nwk             --ancestral-sequences results/nt-muts_pa.json             --reference-sequence config/pa.gb             --output results/aa-muts_pa.json
+        
+[Tue Mar 17 16:51:39 2026]
+Finished jobid: 36 (Rule: translate)
+62 of 81 steps (77%) done
+[Tue Mar 17 16:51:46 2026]
+Finished jobid: 46 (Rule: export)
+63 of 81 steps (78%) done
+[Tue Mar 17 16:51:59 2026]
+Finished jobid: 20 (Rule: refine)
+64 of 81 steps (79%) done
+Select jobs to execute...
+Execute 3 jobs...
+[Tue Mar 17 16:51:59 2026]
+Job 26: Reconstructing ancestral sequences and mutations
+Reason: Missing output files: results/nt-muts_pb1.json; Input files updated by another job: results/tree_pb1.nwk, results/aligned_pb1.fasta
+Shell command: 
+        augur ancestral             --tree results/tree_pb1.nwk             --alignment results/aligned_pb1.fasta             --output-node-data results/nt-muts_pb1.json             --inference joint             --keep-ambiguous
+        
+[Tue Mar 17 16:51:59 2026]
+Job 75: Calculating trait frequencies
+Reason: Missing output files: auspice/avian-flu_pb1_tip-frequencies.json; Input files updated by another job: results/tree_pb1.nwk, results/metadata_pb1.tsv
+Shell command: 
+        augur frequencies             --metadata results/metadata_pb1.tsv             --tree results/tree_pb1.nwk             --method kde             --pivot-interval 1             --pivot-interval-units weeks             --output auspice/avian-flu_pb1_tip-frequencies.json
+        
+[Tue Mar 17 16:51:59 2026]
+Job 25: Inferring ancestral traits for month subtype country ha_type na_type
+Reason: Missing output files: results/traits_pb1.json; Input files updated by another job: results/tree_pb1.nwk, results/metadata_pb1.tsv
+Shell command: 
+        augur traits             --tree results/tree_pb1.nwk             --metadata results/metadata_pb1.tsv             --output results/traits_pb1.json             --columns month subtype country ha_type na_type             --confidence
+        
+[Tue Mar 17 16:52:01 2026]
+Finished jobid: 76 (Rule: frequencies)
+65 of 81 steps (80%) done
+[Tue Mar 17 16:52:18 2026]
+Finished jobid: 26 (Rule: ancestral)
+66 of 81 steps (81%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Mar 17 16:52:18 2026]
+Job 27: Translating amino acid sequences
+Reason: Missing output files: results/aa-muts_pb1.json; Input files updated by another job: results/tree_pb1.nwk, results/nt-muts_pb1.json
+Shell command: 
+        augur translate             --tree results/tree_pb1.nwk             --ancestral-sequences results/nt-muts_pb1.json             --reference-sequence config/pb1.gb             --output results/aa-muts_pb1.json
+        
+[Tue Mar 17 16:52:21 2026]
+Finished jobid: 27 (Rule: translate)
+67 of 81 steps (83%) done
+[Tue Mar 17 16:52:43 2026]
+Finished jobid: 75 (Rule: frequencies)
+68 of 81 steps (84%) done
+[Tue Mar 17 16:53:28 2026]
+Finished jobid: 7 (Rule: traits)
+69 of 81 steps (85%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Mar 17 16:53:28 2026]
+Job 1: Exporting data files for auspice
+Reason: Missing output files: auspice/avian-flu_ha.json; Input files updated by another job: results/traits_ha.json, results/aa-muts_ha.json, results/branch-lengths_ha.json, results/nt-muts_ha.json, results/metadata_ha.tsv, results/tree_ha.nwk
+Shell command: 
+        augur export v2             --tree results/tree_ha.nwk             --metadata results/metadata_ha.tsv             --panels tree map entropy frequencies             --node-data results/branch-lengths_ha.json results/traits_ha.json results/nt-muts_ha.json results/aa-muts_ha.json            --auspice-config config/auspice_config_ha.json             --include-root-sequence             --output auspice/avian-flu_ha.json
+        
+[Tue Mar 17 16:53:36 2026]
+Finished jobid: 11 (Rule: refine)
+70 of 81 steps (86%) done
+Select jobs to execute...
+Execute 3 jobs...
+[Tue Mar 17 16:53:36 2026]
+Job 17: Reconstructing ancestral sequences and mutations
+Reason: Missing output files: results/nt-muts_pb2.json; Input files updated by another job: results/aligned_pb2.fasta, results/tree_pb2.nwk
+Shell command: 
+        augur ancestral             --tree results/tree_pb2.nwk             --alignment results/aligned_pb2.fasta             --output-node-data results/nt-muts_pb2.json             --inference joint             --keep-ambiguous
+        
+[Tue Mar 17 16:53:36 2026]
+Job 74: Calculating trait frequencies
+Reason: Missing output files: auspice/avian-flu_pb2_tip-frequencies.json; Input files updated by another job: results/metadata_pb2.tsv, results/tree_pb2.nwk
+Shell command: 
+        augur frequencies             --metadata results/metadata_pb2.tsv             --tree results/tree_pb2.nwk             --method kde             --pivot-interval 1             --pivot-interval-units weeks             --output auspice/avian-flu_pb2_tip-frequencies.json
+        
+[Tue Mar 17 16:53:36 2026]
+Job 16: Inferring ancestral traits for month subtype country ha_type na_type
+Reason: Missing output files: results/traits_pb2.json; Input files updated by another job: results/metadata_pb2.tsv, results/tree_pb2.nwk
+Shell command: 
+        augur traits             --tree results/tree_pb2.nwk             --metadata results/metadata_pb2.tsv             --output results/traits_pb2.json             --columns month subtype country ha_type na_type             --confidence
+        
+[Tue Mar 17 16:53:37 2026]
+Finished jobid: 1 (Rule: export)
+71 of 81 steps (88%) done
+[Tue Mar 17 16:53:55 2026]
+Finished jobid: 17 (Rule: ancestral)
+72 of 81 steps (89%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Mar 17 16:53:55 2026]
+Job 18: Translating amino acid sequences
+Reason: Missing output files: results/aa-muts_pb2.json; Input files updated by another job: results/nt-muts_pb2.json, results/tree_pb2.nwk
+Shell command: 
+        augur translate             --tree results/tree_pb2.nwk             --ancestral-sequences results/nt-muts_pb2.json             --reference-sequence config/pb2.gb             --output results/aa-muts_pb2.json
+        
+[Tue Mar 17 16:53:57 2026]
+Finished jobid: 18 (Rule: translate)
+73 of 81 steps (90%) done
+[Tue Mar 17 16:54:19 2026]
+Finished jobid: 74 (Rule: frequencies)
+74 of 81 steps (91%) done
+[Tue Mar 17 16:56:03 2026]
+Finished jobid: 34 (Rule: traits)
+75 of 81 steps (93%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Mar 17 16:56:03 2026]
+Job 28: Exporting data files for auspice
+Reason: Missing output files: auspice/avian-flu_pa.json; Input files updated by another job: results/traits_pa.json, results/aa-muts_pa.json, results/tree_pa.nwk, results/metadata_pa.tsv, results/nt-muts_pa.json, results/branch-lengths_pa.json
+Shell command: 
+        augur export v2             --tree results/tree_pa.nwk             --metadata results/metadata_pa.tsv             --panels tree map entropy frequencies             --node-data results/branch-lengths_pa.json results/traits_pa.json results/nt-muts_pa.json results/aa-muts_pa.json            --auspice-config config/auspice_config_pa.json             --include-root-sequence             --output auspice/avian-flu_pa.json
+        
+[Tue Mar 17 16:56:13 2026]
+Finished jobid: 25 (Rule: traits)
+76 of 81 steps (94%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Mar 17 16:56:13 2026]
+Job 19: Exporting data files for auspice
+Reason: Missing output files: auspice/avian-flu_pb1.json; Input files updated by another job: results/tree_pb1.nwk, results/nt-muts_pb1.json, results/aa-muts_pb1.json, results/branch-lengths_pb1.json, results/metadata_pb1.tsv, results/traits_pb1.json
+Shell command: 
+        augur export v2             --tree results/tree_pb1.nwk             --metadata results/metadata_pb1.tsv             --panels tree map entropy frequencies             --node-data results/branch-lengths_pb1.json results/traits_pb1.json results/nt-muts_pb1.json results/aa-muts_pb1.json            --auspice-config config/auspice_config_pb1.json             --include-root-sequence             --output auspice/avian-flu_pb1.json
+        
+[Tue Mar 17 16:56:16 2026]
+Finished jobid: 28 (Rule: export)
+77 of 81 steps (95%) done
+[Tue Mar 17 16:56:25 2026]
+Finished jobid: 19 (Rule: export)
+78 of 81 steps (96%) done
+[Tue Mar 17 16:57:37 2026]
+Finished jobid: 16 (Rule: traits)
+79 of 81 steps (98%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Mar 17 16:57:37 2026]
+Job 10: Exporting data files for auspice
+Reason: Missing output files: auspice/avian-flu_pb2.json; Input files updated by another job: results/traits_pb2.json, results/metadata_pb2.tsv, results/nt-muts_pb2.json, results/tree_pb2.nwk, results/aa-muts_pb2.json, results/branch-lengths_pb2.json
+Shell command: 
+        augur export v2             --tree results/tree_pb2.nwk             --metadata results/metadata_pb2.tsv             --panels tree map entropy frequencies             --node-data results/branch-lengths_pb2.json results/traits_pb2.json results/nt-muts_pb2.json results/aa-muts_pb2.json            --auspice-config config/auspice_config_pb2.json             --include-root-sequence             --output auspice/avian-flu_pb2.json
+        
+[Tue Mar 17 16:57:50 2026]
+Finished jobid: 10 (Rule: export)
+80 of 81 steps (99%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Tue Mar 17 16:57:50 2026]
+localrule all:
+    input: auspice/avian-flu_ha.json, auspice/avian-flu_pb2.json, auspice/avian-flu_pb1.json, auspice/avian-flu_pa.json, auspice/avian-flu_np.json, auspice/avian-flu_na.json, auspice/avian-flu_m1.json, auspice/avian-flu_ns1.json, auspice/avian-flu_ha_tip-frequencies.json, auspice/avian-flu_pb2_tip-frequencies.json, auspice/avian-flu_pb1_tip-frequencies.json, auspice/avian-flu_pa_tip-frequencies.json, auspice/avian-flu_np_tip-frequencies.json, auspice/avian-flu_na_tip-frequencies.json, auspice/avian-flu_m1_tip-frequencies.json, auspice/avian-flu_ns1_tip-frequencies.json
+    jobid: 0
+    reason: Input files updated by another job: auspice/avian-flu_m1.json, auspice/avian-flu_pa_tip-frequencies.json, auspice/avian-flu_ns1.json, auspice/avian-flu_np.json, auspice/avian-flu_pb2_tip-frequencies.json, auspice/avian-flu_ha.json, auspice/avian-flu_np_tip-frequencies.json, auspice/avian-flu_ha_tip-frequencies.json, auspice/avian-flu_pa.json, auspice/avian-flu_na.json, auspice/avian-flu_pb2.json, auspice/avian-flu_na_tip-frequencies.json, auspice/avian-flu_pb1.json, auspice/avian-flu_m1_tip-frequencies.json, auspice/avian-flu_ns1_tip-frequencies.json, auspice/avian-flu_pb1_tip-frequencies.json
+    resources: tmpdir=/tmp
+Shell command: None
+[Tue Mar 17 16:57:50 2026]
+Finished jobid: 0 (Rule: all)
+81 of 81 steps (100%) done
+Complete log(s): /nextstrain/build/.snakemake/log/2026-03-17T155101.135850.snakemake.log

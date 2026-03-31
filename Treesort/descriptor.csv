@@ -1,0 +1,8 @@
+*HA,aligned_fastas/ha_dated.fasta,trees/tree-raw_ha.nwk
+PB2,aligned_fastas/pb2_dated.fasta,trees/tree-raw_pb2.nwk
+PB1,aligned_fastas/pb1_dated.fasta,trees/tree-raw_pb1.nwk
+NA,aligned_fastas/na_dated.fasta,trees/tree-raw_na.nwk
+NP,aligned_fastas/np_dated.fasta,trees/tree-raw_np.nwk
+PA,aligned_fastas/pa_dated.fasta,trees/tree-raw_pa.nwk
+NS1,aligned_fastas/ns1_dated.fasta,trees/tree-raw_ns1.nwk
+M1,aligned_fastas/m1_dated.fasta,trees/tree-raw_m1.nwk
